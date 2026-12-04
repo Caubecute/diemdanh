@@ -1,0 +1,51 @@
+name: Build app Android (APK)
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Đổi tên file
+        run: cp android/app/build/outputs/apk/release/app-release.apk DiemDanh.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DiemDanh-apk
+          path: DiemDanh.apk
+
+      - name: Đăng bản mới lên trang Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_PASS != '' }}
+        run: |
+          TAG="app-v1.${{ github.run_number }}"
+          if [ "$HAS_KEY" = "true" ]; then KEY="khóa chính thức"; else KEY="khóa tạm"; fi
+          gh release create "$TAG" DiemDanh.apk --latest \
+            --title "App Điểm Danh 1.${{ github.run_number }}" \
+            --notes "Tải file DiemDanh.apk bên dưới rồi mở để cài (cho phép cài từ nguồn không xác định nếu điện thoại hỏi). App cần Internet. Ký bằng: $KEY. Link tải nhanh: https://diemdanh.ledangkhoa199.workers.dev/app"

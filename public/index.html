@@ -2,114 +2,22 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f4a">
 <title>Điểm Danh – Ms. Nghi English</title>
-<style>
-  :root { --bg:#f1f5f9; --card:#fff; --ink:#0f172a; --mut:#64748b; --line:#e2e8f0; --pri:#2563eb; --ok:#059669; --warn:#d97706; --bad:#e11d48; --sky:#0284c7; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:84px; }
-  button, input, select, textarea { font:inherit; color:inherit; }
-  button { cursor:pointer; border:0; border-radius:10px; padding:8px 12px; font-weight:700; background:#e2e8f0; }
-  button:disabled { opacity:.5; cursor:not-allowed; }
-  input, select, textarea { width:100%; border:1px solid #cbd5e1; border-radius:10px; padding:9px 10px; background:#fff; }
-  textarea { resize:vertical; min-height:60px; }
-  :focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
-  label { display:block; font-size:12px; font-weight:700; color:var(--mut); margin-bottom:4px; }
-  .hidden { display:none !important; }
-  header { position:sticky; top:0; z-index:20; background:#0f172a; color:#fff; padding:10px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
-  header h1 { margin:0; font-size:17px; }
-  #sync { font-size:12px; color:#a7f3d0; }
-  .tabs { display:flex; gap:6px; background:#1e293b; padding:4px; border-radius:12px; }
-  .tabs button { background:transparent; color:#cbd5e1; }
-  .tabs button.on { background:var(--pri); color:#fff; }
-  main { max-width:960px; margin:0 auto; padding:12px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; }
-  .row { display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); }
-  .h { font-weight:800; font-size:15px; margin:0 0 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-  .muted { color:var(--mut); font-size:13px; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; }
-  .chip { background:#fff; border:2px solid var(--line); padding:7px 11px; border-radius:999px; font-weight:700; font-size:14px; }
-  .chip.on { border-color:var(--pri); background:#dbeafe; }
-  .chip.done { border-color:#86efac; background:#f0fdf4; }
-  .chip small { font-weight:600; color:var(--mut); }
-  .stu { border:2px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px; background:#fff; }
-  .stu.draft { border-color:#c7d2fe; }
-  .stu.sent { border-color:#7dd3fc; background:#f0f9ff; }
-  .stu.final { border-color:#cbd5e1; background:#f8fafc; }
-  .stu-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px; }
-  .stu-name { font-weight:800; font-size:16px; }
-  .badge { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; margin-left:4px; }
-  .b-draft { background:#e0e7ff; color:#3730a3; } .b-sent { background:#e0f2fe; color:#075985; } .b-final { background:#1e293b; color:#fff; } .b-wait { background:#ffe4e6; color:#9f1239; }
-  .seg { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
-  .seg button { background:#f1f5f9; border:2px solid transparent; font-size:13px; padding:6px 10px; }
-  .seg button.on { border-color:var(--pri); background:#dbeafe; color:#1e3a8a; }
-  .seg button.on.bad { border-color:var(--bad); background:#ffe4e6; color:#9f1239; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
-  .fld { margin-bottom:8px; }
-  .mic { float:right; font-size:11px; padding:3px 8px; background:#eef2ff; color:#4338ca; margin-top:-4px; }
-  .mic.rec { background:var(--bad); color:#fff; }
-  .del { background:#fff1f2; color:var(--bad); font-size:13px; }
-  .btn-pri { background:var(--pri); color:#fff; } .btn-ok { background:var(--ok); color:#fff; } .btn-sky { background:var(--sky); color:#fff; }
-  #bar { position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--line); padding:10px 14px; display:flex; gap:10px; align-items:center; justify-content:space-between; box-shadow:0 -6px 20px rgba(0,0,0,.06); }
-  #bar .info { font-size:13px; font-weight:700; }
-  #pend { background:#be123c; color:#fff; font-size:13px; font-weight:700; padding:8px 12px; border-radius:12px; margin-bottom:12px; display:flex; justify-content:space-between; gap:8px; align-items:center; }
-  #pend button { background:#fff; color:#be123c; font-size:12px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { border-bottom:1px solid var(--line); padding:7px 6px; text-align:left; vertical-align:top; }
-  th { color:var(--mut); font-size:11px; text-transform:uppercase; }
-  tr.click { cursor:pointer; } tr.click:hover { background:#f8fafc; }
-  .num { text-align:center; white-space:nowrap; }
-  .prog { height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; } .prog div { height:100%; background:var(--ok); width:0; transition:width .3s; }
-  .sum { background:#fff; border:2px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; }
-  .sum.done { border-color:#86efac; }
-  .sum-head { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
-  .stats { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
-  .stat { background:#f1f5f9; border-radius:10px; padding:4px 9px; font-size:12px; font-weight:700; }
-  .stat b { font-size:14px; }
-  details.tl { background:#f8fafc; border-radius:12px; padding:8px 10px; margin-bottom:8px; font-size:13px; }
-  details.tl summary { cursor:pointer; font-weight:700; color:var(--mut); }
-  .tl-row { border-top:1px dashed var(--line); padding:6px 0; }
-  .tl-row:first-of-type { border-top:0; }
-  .tools { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-  .tools button { font-size:13px; padding:7px 10px; }
-  .saved { font-size:12px; font-weight:700; color:var(--ok); }
-  #printArea { display:none; }
-  .rp { font:16px/1.55 "Segoe UI", Roboto, Arial, sans-serif; color:#111; max-width:760px; margin:0 auto; }
-  .rp-top { text-align:center; border-bottom:3px solid #1e3a8a; padding-bottom:10px; margin-bottom:12px; }
-  .rp-school { font-size:15px; font-weight:700; color:#1e3a8a; letter-spacing:.5px; }
-  .rp h2 { font-size:24px; margin:4px 0 0; color:#111; letter-spacing:.5px; }
-  .rp-month { font-size:18px; font-weight:700; color:#333; }
-  .rp-info { display:flex; flex-wrap:wrap; gap:6px 28px; font-size:17px; margin:6px 0 4px; }
-  .rp h3 { font-size:18px; color:#1e3a8a; margin:18px 0 8px; }
-  .rp-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  .rp-tile { border:2px solid #cbd5e1; border-radius:12px; padding:10px; text-align:center; }
-  .rp-tl { font-size:14px; color:#444; font-weight:600; } .rp-big { font-size:26px; font-weight:800; color:#111; } .rp-sm { font-size:15px; font-weight:700; color:#166534; }
-  .rp-box { border:2px solid #cbd5e1; border-radius:12px; padding:12px 14px; white-space:pre-wrap; font-size:16.5px; line-height:1.65; }
-  .rp-lines div { border-bottom:1.5px solid #94a3b8; height:34px; }
-  .rp-tb { width:100%; border-collapse:collapse; font-size:15px; }
-  .rp-tb th { background:#eef2ff; color:#111; font-size:15px; text-transform:none; font-weight:700; }
-  .rp-tb th, .rp-tb td { border:1px solid #94a3b8; padding:8px 9px; vertical-align:top; }
-  .rp-tb .c { text-align:center; font-weight:700; white-space:nowrap; } .rp-tb .nw { white-space:nowrap; }
-  .rp-ul { margin:0; padding-left:22px; font-size:16px; } .rp-ul li { margin:3px 0; }
-  .rp-sign { display:flex; justify-content:space-around; text-align:center; margin-top:28px; font-weight:700; min-height:110px; }
-  .rp-sign small { font-weight:400; color:#555; }
-  #toast { position:fixed; left:50%; transform:translateX(-50%); bottom:90px; z-index:50; background:#0f172a; color:#fff; padding:10px 16px; border-radius:12px; font-weight:700; font-size:14px; max-width:92vw; }
-  @media print {
-    body > *:not(#printArea) { display:none !important; }
-    #printArea { display:block !important; }
-    @page { size:A4; margin:0; }
-    body { background:#fff; padding:0; }
-    .rp { padding:14mm 14mm 10mm; page-break-after:always; break-after:page; } .rp:last-child { page-break-after:auto; break-after:auto; }
-  }
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <header>
-  <div><h1>📝 Điểm Danh</h1><div id="sync">Đang tải…</div></div>
-  <div class="tabs" role="tablist">
-    <button id="tabTA" class="on" onclick="showTab('ta')">Trợ giảng</button>
-    <button id="tabT" onclick="showTab('teacher')">🔒 Giáo viên</button>
+  <div class="hd">
+    <div class="brand"><div class="logo">✅</div><div style="min-width:0"><h1>Điểm Danh</h1><div id="sync">Đang tải…</div></div></div>
+    <div class="hd-act"><button onclick="syncAll()" title="Tải lại dữ liệu mới nhất">⟳ Đồng bộ</button></div>
   </div>
+  <nav class="tabs" role="tablist">
+    <button id="tabTA" class="on" onclick="showTab('ta')">👩‍🏫 Trợ giảng</button>
+    <button id="tabT" onclick="showTab('teacher')">🔒 Giáo viên</button>
+  </nav>
 </header>
 
 <main>
@@ -118,598 +26,187 @@
   <!-- ================= TRỢ GIẢNG ================= -->
   <section id="ta">
     <div class="card">
-      <div class="row">
-        <div><label for="taName">Tên trợ giảng</label><input id="taName" placeholder="VD: Duyên"></div>
-        <div><label for="taDate">Ngày dạy</label><input id="taDate" type="date"></div>
-        <div><label for="taSlot">Giờ học (mặc định)</label><input id="taSlot" placeholder="VD: 18:00 - 19:30"></div>
-        <div><label>Giọng nói khi bấm 🎤</label><button id="voiceBtn" onclick="toggleVoiceLang()" style="width:100%"></button></div>
+      <div id="shiftSum" onclick="toggleShift()">
+        <div><div class="muted">Ca hôm nay</div><b id="shiftTxt">–</b></div>
+        <button class="btn-sm btn-ghost">✏️ Sửa</button>
+      </div>
+      <div id="shiftForm" class="hidden" style="margin-top:12px">
+        <div class="grid">
+          <div><label for="taName">Tên trợ giảng</label><input id="taName" placeholder="VD: Duyên" autocomplete="name"></div>
+          <div><label for="taDate">Ngày dạy</label>
+            <div class="inline"><button class="btn-sm" onclick="shiftDay(-1)" aria-label="Ngày trước">◀</button><input id="taDate" type="date"><button class="btn-sm" onclick="shiftDay(1)" aria-label="Ngày sau">▶</button></div></div>
+          <div><label for="taSlot">Giờ học</label>
+            <div class="inline"><input id="taSlot" list="slotList" placeholder="VD: 17:30 - 19:00"><button class="btn-sm" onclick="slotNow()" title="Lấy giờ hiện tại">⌚</button></div></div>
+          <div><label>Nói nhận xét bằng</label><button id="voiceBtn" onclick="toggleVoiceLang()" style="width:100%"></button></div>
+        </div>
+        <div style="text-align:right;margin-top:10px"><button class="btn-pri" onclick="toggleShift(false)">Xong</button></div>
       </div>
     </div>
 
     <div class="card">
-      <p class="h">1. Chọn học sinh có mặt hôm nay <span class="muted" id="stuInfo"></span></p>
-      <div class="row" style="margin-bottom:10px">
+      <div class="card-h"><h2><span class="step">1</span>Điểm danh</h2>
+        <div class="kpis"><span class="kpi ok">Có mặt <b id="kPresent">0</b></span><span class="kpi bad">Vắng <b id="kAbsent">0</b></span><span class="kpi warn">Chưa điểm danh <b id="kMissing">0</b></span></div></div>
+      <div class="grid">
         <div><label for="clsSel">Lớp</label><select id="clsSel"></select></div>
-        <div><label for="stuSearch">Tìm tên</label><input id="stuSearch" placeholder="Gõ tên…"></div>
+        <div><label for="stuSearch">Tìm tên (có dấu hoặc không)</label><input id="stuSearch" type="search" placeholder="Gõ tên…"></div>
       </div>
-      <div class="chips" id="stuChips"></div>
-      <p class="muted" style="margin:8px 0 0">Bấm tên để thêm vào buổi hôm nay. Bấm lại tên đã chọn để xem phiếu của em đó.</p>
+      <div class="prog-wrap"><div class="prog"><div id="progDay"></div></div><span class="muted" id="progDayTxt"></span></div>
+      <div class="tools" style="justify-content:space-between">
+        <div class="seg" id="rosterFilter"><button data-v="all" class="on">Tất cả</button><button data-v="missing">Chưa điểm danh</button><button data-v="done">Đã ghi</button></div>
+        <button class="btn-ok btn-sm" id="btnAllPresent" onclick="markAllPresent()">✓ Cả lớp có mặt</button>
+      </div>
+      <div class="tiles" id="stuTiles"></div>
+      <p class="muted" style="margin:10px 0 0">Bấm tên để ghi <b>có mặt</b>. Đi trễ / vắng thì đổi trong phiếu bên dưới.</p>
     </div>
 
-    <p class="h" style="padding:0 4px">2. Nhập nhận xét từng em <span class="muted" id="dayInfo"></span></p>
+    <div class="list-h">
+      <h2><span class="step">2</span>Đánh giá cuối buổi <span class="muted" id="dayInfo"></span></h2>
+      <div class="tools">
+        <button class="btn-sm btn-sky" onclick="trabaiFillAll()" title="Lấy điểm và từ sai trên Web Trả Bài cho cả ca">⚡ Điểm Trả Bài cả ca</button>
+        <button class="btn-sm" onclick="openAll()" id="btnOpenAll">Mở hết</button>
+      </div>
+    </div>
     <div id="dayList"></div>
   </section>
 
   <!-- ================= GIÁO VIÊN ================= -->
   <section id="teacher" class="hidden">
-    <div class="card" id="tLogin">
-      <p class="h">Đăng nhập giáo viên</p>
-      <div class="row"><div><input id="tPass" type="password" placeholder="Mật khẩu giáo viên" onkeydown="if(event.key==='Enter')teacherLogin()"></div><div><button class="btn-pri" onclick="teacherLogin()">Mở khóa</button></div></div>
-      <p class="muted" id="tLoginErr"></p>
+    <div class="card login" id="tLogin">
+      <div class="logo">🔐</div>
+      <h2 style="margin:0 0 4px">Khu vực giáo viên</h2>
+      <p class="muted">Duyệt điểm danh, tổng hợp nhận xét và gửi báo cáo phụ huynh.</p>
+      <div class="inline"><input id="tPass" type="password" placeholder="Mật khẩu giáo viên" onkeydown="if(event.key==='Enter')teacherLogin()" autocomplete="current-password"><button class="btn-pri" onclick="teacherLogin()">Mở khóa</button></div>
+      <p class="muted" id="tLoginErr" style="color:var(--bad)"></p>
     </div>
 
     <div id="tArea" class="hidden">
-      <div class="card noprint" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-        <div class="seg" style="margin:0">
-          <button id="tsDay" class="on" onclick="tSub('day')">Duyệt theo ngày</button>
-          <button id="tsMonth" onclick="tSub('month')">📨 Nhận xét & báo cáo phụ huynh</button>
-        </div>
-        <button onclick="teacherLogout()">🔒 Khóa lại</button>
+      <div class="tsub">
+        <div class="scroll-x" style="flex:1;min-width:0"><div class="seg" id="tSubs">
+          <button data-s="day" class="on">✅ Duyệt</button>
+          <button data-s="journal">📒 Nhật ký</button>
+          <button data-s="month">📨 Báo cáo</button>
+          <button data-s="students">👥 Học sinh</button>
+          <button data-s="settings">⚙️ Cài đặt</button>
+        </div></div>
+        <button class="btn-sm" onclick="teacherLogout()" title="Khóa lại">🔒</button>
       </div>
 
+      <!-- Duyệt theo ngày -->
       <div id="tDay">
         <div class="card">
-          <p class="h">Buổi học trong ngày
-            <span><input id="tDate" type="date" style="width:auto"> <button class="btn-ok" id="btnConfirmDay" onclick="confirmDay()">✅ Xác nhận</button></span></p>
-          <p class="muted" style="margin:0">Trợ giảng gửi lên cuối ngày. Giáo viên sửa nếu cần rồi bấm <b>Xác nhận</b>; sau khi xác nhận trợ giảng không sửa được nữa.</p>
+          <div class="card-h"><h3>Buổi học ngày</h3>
+            <div class="inline"><button class="btn-sm" onclick="tShiftDay(-1)">◀</button><input id="tDate" type="date" style="width:auto"><button class="btn-sm" onclick="tShiftDay(1)">▶</button></div></div>
+          <div class="kpis" id="tDayKpi"></div>
+          <div class="ta-sum" id="taSummary"></div>
+          <div class="tools" style="margin-top:12px">
+            <button class="btn-ok" id="btnConfirmDay" onclick="confirmDay()">✅ Xác nhận</button>
+            <button class="btn-sm" onclick="openAll('tDayList')">Mở / thu gọn hết</button>
+          </div>
+          <p class="muted" style="margin:10px 0 0">Trợ giảng gửi cuối ngày. Sửa nếu cần rồi bấm <b>Xác nhận</b> – sau đó trợ giảng không sửa được nữa.</p>
         </div>
         <div id="tDayList"></div>
       </div>
 
+      <!-- Nhật ký tháng -->
+      <div id="tJournal" class="hidden">
+        <div class="card">
+          <div class="grid">
+            <div><label for="jMonth">Tháng</label><input id="jMonth" type="month"></div>
+            <div><label for="jSearch">Tìm</label><input id="jSearch" type="search" placeholder="Học sinh, trợ giảng, bài học…"></div>
+            <div><label for="jCls">Lớp</label><select id="jCls"></select></div>
+            <div><label for="jState">Trạng thái</label><select id="jState"><option value="">Tất cả</option><option value="draft">📝 Nháp (chưa gửi)</option><option value="sent">📨 Chờ xác nhận</option><option value="final">🔒 Đã xác nhận</option></select></div>
+          </div>
+          <div class="tools" style="margin-top:12px;justify-content:space-between">
+            <span class="muted" id="jInfo"></span>
+            <span class="tools"><button class="btn-ok btn-sm" id="jConfirm" onclick="journalConfirm()">✅ Xác nhận</button><button class="btn-sm" onclick="exportCSV(journalRows())">⬇️ Xuất Excel</button></span>
+          </div>
+        </div>
+        <div class="card" style="padding:6px 10px"><table class="resp"><thead><tr><th>Ngày</th><th>Học sinh</th><th class="num">Điểm</th><th>Nhận xét</th><th>Trạng thái</th></tr></thead><tbody id="jBody"></tbody></table>
+          <div class="tools" style="justify-content:center;margin:10px 0"><button class="btn-sm" id="jMore" onclick="journalMore()">Xem thêm</button></div></div>
+      </div>
+
+      <!-- Báo cáo phụ huynh -->
       <div id="tMonth" class="hidden">
-        <div class="card noprint">
-          <div class="row">
+        <div class="card">
+          <div class="grid">
             <div><label for="tMonthSel">Tháng</label><input id="tMonthSel" type="month"></div>
             <div><label for="tCls">Lớp</label><select id="tCls"></select></div>
-            <div><label for="tName">Tên giáo viên trên phiếu</label><input id="tName" placeholder="VD: Ms. Nghi"></div>
             <div><label for="tFilter">Hiển thị</label><select id="tFilter"><option value="all">Tất cả học sinh</option><option value="todo">Chưa có nhận xét tổng hợp</option><option value="done">Đã có nhận xét</option></select></div>
+            <div><label for="tStuSearch">Tìm học sinh</label><input id="tStuSearch" type="search" placeholder="Gõ tên…"></div>
           </div>
-          <div class="prog" style="margin-top:12px"><div id="progBar"></div></div>
-          <p class="muted" id="progTxt" style="margin:6px 0 10px"></p>
-          <div class="chips">
-            <button class="btn-pri" onclick="draftAll()">✨ Tạo nhận xét tự động cho các em chưa có</button>
-            <button class="btn-sky" onclick="copyAll()">📋 Copy tất cả (Zalo)</button>
-            <button onclick="printReports()">🖨 In / PDF báo cáo cả lớp</button>
-            <button onclick="exportCSV()">⬇️ Excel (CSV)</button>
+          <div class="prog-wrap"><div class="prog"><div id="progBar"></div></div><span class="muted" id="progTxt"></span></div>
+          <div class="tools">
+            <button class="btn-pri" onclick="draftAll()">✨ Tạo nhận xét cho các em chưa có</button>
+            <button class="btn-sky" onclick="copyAll()" id="btnCopyAll">📋 Copy tất cả (Zalo)</button>
+            <button onclick="printReports()">🖨 In / PDF cả lớp</button>
+            <button onclick="exportCSV(month.records.filter(r => r.state !== 'draft'))">⬇️ Excel</button>
           </div>
         </div>
         <div id="sumList"></div>
+      </div>
+
+      <!-- Học sinh -->
+      <div id="tStudents" class="hidden">
+        <div class="card">
+          <div class="card-h"><h3>➕ Thêm học sinh</h3><span class="muted">Dùng khi em chưa có tài khoản trên Web Trả Bài</span></div>
+          <div class="grid">
+            <div><label for="nsName">Họ và tên</label><input id="nsName" placeholder="VD: Nguyễn Minh Anh"></div>
+            <div><label for="nsGrade">Lớp</label><input id="nsGrade" list="gradeList" placeholder="VD: Lớp 6"></div>
+          </div>
+          <div style="margin-top:10px"><label for="nsRemind">Lưu ý dặn trợ giảng (không bắt buộc)</label><input id="nsRemind" placeholder="VD: Nhớ dò lại từ sai trên Web Trả Bài"></div>
+          <div style="text-align:right;margin-top:10px"><button class="btn-pri" onclick="addManualStudent()">Lưu học sinh</button></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>👥 Danh sách học sinh <span class="muted" id="sCount"></span></h3>
+            <span class="tools"><input id="sSearch" type="search" placeholder="Tìm…" style="width:150px"><button class="btn-sm" onclick="loadStudents(true)">⟳ Lấy lại từ Web Trả Bài</button></span></div>
+          <p class="muted" style="margin-top:0">Sửa lớp hoặc lưu ý là tự lưu. Lưu ý hiện trên phiếu của trợ giảng.</p>
+          <div id="sList"></div>
+          <div id="sHidden"></div>
+        </div>
+      </div>
+
+      <!-- Cài đặt -->
+      <div id="tSettings" class="hidden">
+        <div class="card">
+          <div class="card-h"><h3>⚙️ Thông tin chung</h3></div>
+          <div class="grid">
+            <div><label for="cfgTeacher">Tên giáo viên (in trên phiếu phụ huynh)</label><input id="cfgTeacher" placeholder="Ms. Nghi"></div>
+            <div><label for="cfgSchool">Tên trung tâm</label><input id="cfgSchool" placeholder="MS. NGHI ENGLISH"></div>
+            <div><label for="cfgPass">Đổi mật khẩu giáo viên</label><input id="cfgPass" type="password" autocomplete="new-password" placeholder="Để trống nếu giữ nguyên"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>🕒 Khung giờ gợi ý</h3><span class="muted">Trợ giảng chọn nhanh khi điểm danh</span></div>
+          <div class="chips" id="slotChips"></div>
+          <div class="inline" style="margin-top:10px"><input id="newSlot" placeholder="VD: 17:30 - 19:00" onkeydown="if(event.key==='Enter')addSlot()"><button onclick="addSlot()">Thêm</button></div>
+        </div>
+        <div style="text-align:right;margin-bottom:12px"><button class="btn-pri" onclick="saveSettings()">💾 Lưu cài đặt</button></div>
+        <div class="card">
+          <div class="card-h"><h3>📥 Nhập dữ liệu từ bản Apps Script cũ</h3></div>
+          <p class="muted" style="margin-top:0">Chép các buổi điểm danh trong sổ Google Sheet cũ sang đây. Buổi nào đã có (cùng học sinh, cùng ngày) sẽ bỏ qua, nên bấm nhiều lần cũng không bị trùng.</p>
+          <button onclick="importLegacy()" id="btnImport">📥 Nhập dữ liệu cũ</button> <span class="muted" id="importRes"></span>
+        </div>
+        <div class="card app-promo" id="appPromo">
+          <div class="logo">📱</div>
+          <div style="flex:1"><b>App Điểm Danh cho Android</b><div class="muted">Mở nhanh từ màn hình chính, nói nhận xét, in và gửi Zalo dễ hơn. Cần có mạng khi dùng.</div></div>
+          <a class="btn-pri" href="/app" style="padding:10px 14px;border-radius:11px;text-decoration:none;font-weight:700">Tải APK</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <div id="bar">
-  <span class="info" id="barInfo"></span>
-  <button class="btn-pri" id="btnSend" onclick="sendDay()">📨 Gửi giáo viên</button>
+  <div class="in">
+    <span id="barInfo"></span>
+    <button class="btn-pri" id="btnSend" onclick="sendDay()">📨 Gửi giáo viên</button>
+  </div>
 </div>
+<datalist id="slotList"></datalist>
+<datalist id="gradeList"></datalist>
 <div id="printArea"></div>
 <div id="toast" class="hidden" role="status" aria-live="polite"></div>
-
-<script>
-const STATUS = { present: 'Có mặt', late: 'Đi trễ', excused: 'Vắng có phép', absent: 'Vắng' };
-const STATE = { draft: ['📝 Nháp', 'b-draft'], sent: ['📨 Đã gửi GV', 'b-sent'], final: ['🔒 GV đã xác nhận', 'b-final'] };
-const $ = id => document.getElementById(id);
-const LS = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-};
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = s => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
-const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const vnDate = s => s ? s.split('-').reverse().join('/') : '';
-const gradeNum = g => { const m = String(g || '').match(/\d+/); return m ? +m[0] : 999; };
-const isAbsent = r => r.status === 'excused' || r.status === 'absent';
-const newId = () => 'R_' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2));
-let toastT;
-function toast(m) { const t = $('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2800); }
-function setSync(t) { $('sync').textContent = t; }
-
-// ---------------- gọi máy chủ ----------------
-let teacherPass = sessionStorage.getItem('dd_tpass') || '';
-async function api(path, opts = {}) {
-  const headers = { 'content-type': 'application/json' };
-  if (teacherPass) headers['x-teacher-pass'] = teacherPass;
-  const pin = LS.get('dd_tapin', ''); if (pin) headers['x-ta-pin'] = pin;
-  const res = await fetch(path, { method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
-  const data = await res.json().catch(() => ({ ok: false, message: 'Máy chủ trả lời lạ (' + res.status + ')' }));
-  if (res.status === 401 && /trợ giảng/.test(data.message || '')) {
-    const p = prompt('Nhập mã trợ giảng:'); if (p) { LS.set('dd_tapin', p.trim()); return api(path, opts); }
-  }
-  if (!res.ok || data.ok === false) throw new Error(data.message || ('Lỗi ' + res.status));
-  return data;
-}
-
-// ---------------- học sinh (từ Web Trả Bài) ----------------
-let students = LS.get('dd_students', []);
-async function loadStudents(refresh) {
-  try {
-    const d = await api('/api/students' + (refresh ? '?refresh=1' : ''));
-    if (d.students && d.students.length) { students = d.students; LS.set('dd_students', students); }
-    if (d.warning) toast(d.warning);
-  } catch (e) { toast('Chưa tải được danh sách học sinh: ' + e.message); }
-  buildClassSelects(); renderChips();
-}
-function buildClassSelects() {
-  const grades = [...new Set(students.map(s => s.grade))].sort((a, b) => gradeNum(a) - gradeNum(b) || a.localeCompare(b, 'vi'));
-  [['clsSel', LS.get('dd_cls', 'ALL')], ['tCls', 'ALL']].forEach(([id, def]) => {
-    const el = $(id), cur = el.value || def;
-    el.innerHTML = '<option value="ALL">Tất cả các lớp</option>' + grades.map(g => `<option>${esc(g)}</option>`).join('');
-    el.value = grades.includes(cur) ? cur : 'ALL';
-  });
-}
-function renderChips() {
-  const cls = $('clsSel').value, q = norm($('stuSearch').value);
-  const inDay = new Set(dayRecs().map(r => norm(r.student)));
-  const list = students.filter(s => (cls === 'ALL' || s.grade === cls) && (!q || norm(s.name).includes(q)))
-    .sort((a, b) => gradeNum(a.grade) - gradeNum(b.grade) || a.name.localeCompare(b.name, 'vi'));
-  $('stuInfo').textContent = list.length + ' học sinh';
-  $('stuChips').innerHTML = list.length ? list.map(s => `<button class="chip ${inDay.has(norm(s.name)) ? 'done' : ''}" data-name="${esc(s.name)}" data-grade="${esc(s.grade)}">${inDay.has(norm(s.name)) ? '✓ ' : ''}${esc(s.name)} <small>${cls === 'ALL' ? esc(s.grade) : ''}</small></button>`).join('')
-    : '<span class="muted">Chưa có học sinh. Kiểm tra Web Trả Bài rồi <a href="#" onclick="loadStudents(true);return false">tải lại</a>.</span>';
-}
-
-// ---------------- dữ liệu ngày & hàng đợi lưu ----------------
-let recs = {};                       // id -> bản ghi đang hiển thị (ngày của trợ giảng hoặc ngày giáo viên đang duyệt)
-let pending = LS.get('dd_pending_v1', {});   // id -> bản ghi chưa lên máy chủ
-const dayRecs = () => Object.values(recs).filter(r => r.date === $('taDate').value).sort((a, b) => (a.created || 0) - (b.created || 0) || a.student.localeCompare(b.student, 'vi'));
-
-async function loadDay(date, target) {
-  setSync('Đang tải ngày ' + vnDate(date) + '…');
-  try {
-    const d = await api('/api/day?date=' + date);
-    recs = {};
-    d.records.forEach((r, i) => { r.created = i; recs[r.id] = r; });
-    Object.values(pending).forEach(p => { if (p.date === date && !(recs[p.id] && recs[p.id].state === 'final' && !teacherPass)) recs[p.id] = Object.assign({}, recs[p.id], p); });
-    setSync('✅ Đã đồng bộ');
-  } catch (e) {
-    setSync('⚠️ Không tải được – đang dùng dữ liệu trên máy');
-    Object.values(pending).forEach(p => { if (p.date === date) recs[p.id] = p; });
-  }
-  target === 'teacher' ? renderTeacherDay() : renderDay();
-}
-
-function queueSave(r) {
-  r.updated_at = Date.now();
-  pending[r.id] = Object.assign({}, r);
-  LS.set('dd_pending_v1', pending) || toast('Bộ nhớ trình duyệt đầy – đừng đóng trang tới khi lưu xong.');
-  updateBar();
-  clearTimeout(queueSave.t); queueSave.t = setTimeout(flush, 700);
-}
-let flushing = false, flushErr = '';
-async function flush() {
-  const ids = Object.keys(pending);
-  if (flushing || !ids.length) { updateBar(); return; }
-  flushing = true; setSync('Đang lưu ' + ids.length + ' bản…');
-  const sent = {}; ids.forEach(id => sent[id] = JSON.stringify(pending[id]));
-  try {
-    const d = await api('/api/records', { method: 'POST', body: { records: ids.map(id => pending[id]) } });
-    flushErr = '';
-    d.results.forEach(x => {
-      if (x.ok || x.locked) { if (JSON.stringify(pending[x.id]) === sent[x.id]) delete pending[x.id]; }
-      if (x.ok && recs[x.id]) recs[x.id].state = x.state;
-      if (x.locked) toast(x.message);
-      if (!x.ok && !x.locked) flushErr = x.message;
-    });
-    LS.set('dd_pending_v1', pending);
-    setSync(Object.keys(pending).length ? '⚠️ Còn bản chưa lưu' : '✅ Đã lưu lên máy chủ');
-  } catch (e) { flushErr = e.message; setSync('⚠️ Chưa lưu được – sẽ tự thử lại'); }
-  flushing = false; updateBar(); refreshStateBadges();
-  if (Object.keys(pending).length && !flushErr) setTimeout(flush, 300);
-}
-setInterval(flush, 15000);
-addEventListener('online', flush);
-addEventListener('beforeunload', e => { if (Object.keys(pending).length) { e.preventDefault(); e.returnValue = ''; } });
-
-function updateBar() {
-  const n = Object.keys(pending).length;
-  $('pend').classList.toggle('hidden', !n);
-  $('pendTxt').textContent = `⚠️ ${n} bản chưa lên máy chủ – đang giữ trên máy này và tự gửi lại.` + (flushErr ? ' Lý do: ' + flushErr : '');
-  const list = dayRecs(), drafts = list.filter(r => r.state === 'draft').length, sent = list.filter(r => r.state !== 'draft').length;
-  const noEval = list.filter(r => !isAbsent(r) && (r.att == null || r.hw == null)).length;
-  $('barInfo').innerHTML = list.length ? `${list.length} em • ${drafts} nháp${sent ? ' • ' + sent + ' đã gửi' : ''}${noEval ? ` • <span style="color:var(--warn)">${noEval} chưa chấm điểm</span>` : ''}` : 'Chưa có học sinh nào hôm nay';
-  $('btnSend').disabled = !drafts;
-  $('dayInfo').textContent = list.length ? list.length + ' học sinh' : '';
-}
-
-// ---------------- phiếu từng học sinh ----------------
-function scoreSel(r, f, lock) {
-  return `<select data-f="${f}" ${lock ? 'disabled' : ''}><option value="">–</option>${[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(n => `<option ${r[f] === n ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
-}
-function cardHTML(r, teacher) {
-  const lock = r.state === 'final' && !teacher;
-  const st = STATE[r.state] || STATE.draft;
-  const absent = isAbsent(r);
-  return `<div class="stu ${r.state}" data-id="${esc(r.id)}">
-    <div class="stu-top">
-      <div><span class="stu-name">${esc(r.student)}</span> <span class="muted">${esc(r.grade)}</span>
-        <div><span class="badge ${st[1]}" data-badge>${st[0]}</span>${pending[r.id] ? '<span class="badge b-wait">chưa lưu</span>' : ''}${teacher && r.ta ? `<span class="muted"> · TG: ${esc(r.ta)}</span>` : ''}</div></div>
-      ${(teacher || r.state === 'draft') ? `<button class="del" data-act="del">Xóa</button>` : ''}
-    </div>
-    <div class="seg">${Object.keys(STATUS).map(k => `<button data-act="status" data-v="${k}" class="${r.status === k ? 'on' : ''} ${k === 'excused' || k === 'absent' ? 'bad' : ''}" ${lock ? 'disabled' : ''}>${STATUS[k]}</button>`).join('')}</div>
-    <div class="grid2">
-      <div><label>Giờ học</label><input data-f="slot" value="${esc(r.slot)}" ${lock ? 'disabled' : ''}></div>
-      <div><label>Bài học</label><input data-f="lesson" value="${esc(r.lesson)}" placeholder="VD: Unit 3" ${lock ? 'disabled' : ''}></div>
-    </div>
-    <div class="${absent ? 'hidden' : ''}" data-when="present">
-      <div class="grid2">
-        <div><label>Thái độ / tập trung</label>${scoreSel(r, 'att', lock)}</div>
-        <div><label>Bài tập / từ vựng</label>${scoreSel(r, 'hw', lock)}</div>
-      </div>
-      <div class="fld"><label>Nhận xét ${lock ? '' : '<button class="mic" data-act="mic" data-for="note">🎤 Nói</button>'}</label><textarea data-f="note" rows="2" ${lock ? 'disabled' : ''} placeholder="Hôm nay con…">${esc(r.note)}</textarea></div>
-      <div class="fld"><label>Dặn dò – con cần học gì ${lock ? '' : '<button class="mic" data-act="mic" data-for="todo">🎤 Nói</button>'}</label><textarea data-f="todo" rows="2" ${lock ? 'disabled' : ''}>${esc(r.todo)}</textarea></div>
-    </div>
-    ${teacher ? `<div class="fld"><label>Ghi chú của giáo viên ${'<button class="mic" data-act="mic" data-for="teacher_note">🎤 Nói</button>'}</label><textarea data-f="teacher_note" rows="2">${esc(r.teacher_note)}</textarea></div>` : (r.teacher_note ? `<p class="muted"><b>Giáo viên:</b> ${esc(r.teacher_note)}</p>` : '')}
-  </div>`;
-}
-function renderDay() {
-  const list = dayRecs();
-  $('dayList').innerHTML = list.length ? list.map(r => cardHTML(r, false)).join('')
-    : '<div class="card muted">Chưa có học sinh nào. Bấm tên học sinh ở trên để bắt đầu điểm danh.</div>';
-  renderChips(); updateBar();
-}
-function refreshStateBadges() {
-  document.querySelectorAll('.stu[data-id]').forEach(el => {
-    const r = recs[el.dataset.id]; if (!r) return;
-    const st = STATE[r.state] || STATE.draft, b = el.querySelector('[data-badge]');
-    if (b) { b.textContent = st[0]; b.className = 'badge ' + st[1]; }
-    el.className = 'stu ' + r.state;
-    const w = el.querySelector('.b-wait'); if (w && !pending[r.id]) w.remove();
-  });
-}
-
-function addStudent(name, grade) {
-  const date = $('taDate').value;
-  const ex = dayRecs().find(r => norm(r.student) === norm(name));
-  if (ex) { const el = document.querySelector(`.stu[data-id="${CSS.escape(ex.id)}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  const r = { id: newId(), date, student: name, grade, ta: $('taName').value.trim(), slot: $('taSlot').value.trim(), status: 'present', att: null, hw: null, lesson: '', note: '', todo: '', teacher_note: '', state: 'draft', created: Date.now() };
-  recs[r.id] = r; queueSave(r); renderDay();
-  toast('Đã thêm ' + name);
-}
-
-// Sửa ngay trên phiếu: mọi thay đổi tự lưu (không cần bấm nút Lưu)
-function onCardInput(ev) {
-  const card = ev.target.closest('.stu[data-id]'); if (!card) return;
-  const r = recs[card.dataset.id], f = ev.target.dataset.f; if (!r || !f) return;
-  r[f] = (f === 'att' || f === 'hw') ? (ev.target.value === '' ? null : +ev.target.value) : ev.target.value;
-  queueSave(r);
-}
-async function onCardClick(ev) {
-  const btn = ev.target.closest('button[data-act]'); if (!btn) return;
-  const card = btn.closest('.stu[data-id]'), r = card && recs[card.dataset.id]; if (!r) return;
-  const teacherView = !!btn.closest('#teacher');
-  if (btn.dataset.act === 'status') {
-    r.status = btn.dataset.v;
-    card.querySelectorAll('[data-act=status]').forEach(b => b.classList.toggle('on', b === btn));
-    card.querySelector('[data-when=present]').classList.toggle('hidden', isAbsent(r));
-    queueSave(r);
-  } else if (btn.dataset.act === 'del') {
-    if (!confirm('Xóa ' + r.student + ' khỏi buổi ' + vnDate(r.date) + '?')) return;
-    try {
-      await api('/api/records/' + encodeURIComponent(r.id), { method: 'DELETE' });
-      delete pending[r.id]; LS.set('dd_pending_v1', pending); delete recs[r.id];
-      teacherView ? renderTeacherDay() : renderDay(); toast('Đã xóa ' + r.student);
-    } catch (e) { toast(e.message); }
-  } else if (btn.dataset.act === 'mic') {
-    toggleMic(btn, card.querySelector(`[data-f="${btn.dataset.for}"]`));
-  }
-}
-document.addEventListener('input', ev => { if (ev.target.closest('.stu')) onCardInput(ev); });
-document.addEventListener('change', ev => { if (ev.target.tagName === 'SELECT' && ev.target.closest('.stu')) onCardInput(ev); });
-document.addEventListener('click', onCardClick);
-$('stuChips').addEventListener('click', ev => { const c = ev.target.closest('.chip'); if (c) addStudent(c.dataset.name, c.dataset.grade); });
-
-async function sendDay() {
-  const date = $('taDate').value, list = dayRecs(), drafts = list.filter(r => r.state === 'draft');
-  if (!drafts.length) return;
-  const noEval = drafts.filter(r => !isAbsent(r) && (r.att == null || r.hw == null)).length;
-  if (!confirm((noEval ? `⚠️ Còn ${noEval} em chưa chấm điểm.\n` : '') + `Gửi ${drafts.length} học sinh ngày ${vnDate(date)} cho giáo viên?\n(Vẫn sửa được cho tới khi giáo viên xác nhận.)`)) return;
-  await flush();
-  if (Object.keys(pending).some(id => pending[id].date === date)) return toast('Còn bản chưa lưu lên máy chủ. Kiểm tra mạng rồi bấm Gửi lại.');
-  $('btnSend').disabled = true;
-  try {
-    const d = await api('/api/day/send', { method: 'POST', body: { date } });
-    toast(`Đã gửi ${d.count} học sinh cho giáo viên.`); loadDay(date);
-  } catch (e) { toast('Chưa gửi được: ' + e.message); updateBar(); }
-}
-
-// ---------------- nhập bằng giọng nói ----------------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, recBtn = null, voiceLang = LS.get('dd_voice', 'en-US');
-function stopMic() { if (rec) { try { rec.stop(); } catch (e) {} } rec = null; if (recBtn) { recBtn.classList.remove('rec'); recBtn.textContent = '🎤 Nói'; } recBtn = null; }
-function toggleMic(btn, ta) {
-  if (!SR) return toast('Trình duyệt chưa hỗ trợ giọng nói – dùng micro trên bàn phím điện thoại nhé.');
-  if (rec) { const same = recBtn === btn; stopMic(); if (same) return; }
-  const r = new SR(); r.lang = voiceLang; r.continuous = true; r.interimResults = true;
-  const base = ta.value ? ta.value.replace(/\s+$/, '') + ' ' : '';
-  r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = base + t.trim(); ta.dispatchEvent(new Event('input', { bubbles: true })); };
-  r.onerror = e => { if (e.error === 'not-allowed') toast('Micro đang bị chặn – hãy cho phép micro.'); };
-  r.onend = () => { if (rec === r) stopMic(); };
-  rec = r; recBtn = btn; btn.classList.add('rec'); btn.textContent = '⏹ ' + (voiceLang === 'en-US' ? 'EN' : 'VI');
-  try { r.start(); } catch (e) { stopMic(); }
-}
-function voiceLabel() { $('voiceBtn').textContent = voiceLang === 'en-US' ? '🇬🇧 Tiếng Anh' : '🇻🇳 Tiếng Việt'; }
-function toggleVoiceLang() { stopMic(); voiceLang = voiceLang === 'en-US' ? 'vi-VN' : 'en-US'; LS.set('dd_voice', voiceLang); voiceLabel(); }
-
-// ---------------- GIÁO VIÊN ----------------
-function showTab(t) {
-  $('ta').classList.toggle('hidden', t !== 'ta'); $('teacher').classList.toggle('hidden', t !== 'teacher');
-  $('tabTA').classList.toggle('on', t === 'ta'); $('tabT').classList.toggle('on', t === 'teacher');
-  $('bar').classList.toggle('hidden', t !== 'ta');
-  if (t === 'ta') loadDay($('taDate').value);
-  else if (teacherPass) { $('tLogin').classList.add('hidden'); $('tArea').classList.remove('hidden'); tSub(tSub.cur || 'day'); }
-}
-async function teacherLogin() {
-  const p = $('tPass').value.trim(); if (!p) return;
-  try {
-    await api('/api/teacher/login', { method: 'POST', body: { pass: p } });
-    teacherPass = p; sessionStorage.setItem('dd_tpass', p); $('tPass').value = ''; $('tLoginErr').textContent = '';
-    $('tabT').textContent = '🔓 Giáo viên'; showTab('teacher');
-  } catch (e) { $('tLoginErr').textContent = e.message; }
-}
-function teacherLogout() { teacherPass = ''; sessionStorage.removeItem('dd_tpass'); $('tabT').textContent = '🔒 Giáo viên'; $('tLogin').classList.remove('hidden'); $('tArea').classList.add('hidden'); }
-function tSub(s) {
-  tSub.cur = s;
-  $('tDay').classList.toggle('hidden', s !== 'day'); $('tMonth').classList.toggle('hidden', s !== 'month');
-  $('tsDay').classList.toggle('on', s === 'day'); $('tsMonth').classList.toggle('on', s === 'month');
-  s === 'day' ? loadDay($('tDate').value, 'teacher') : loadMonth();
-}
-function renderTeacherDay() {
-  const list = Object.values(recs).sort((a, b) => a.student.localeCompare(b.student, 'vi'));
-  const sent = list.filter(r => r.state === 'sent').length;
-  $('btnConfirmDay').textContent = sent ? `✅ Xác nhận ${sent} buổi đã gửi` : '✅ Không có buổi chờ xác nhận';
-  $('btnConfirmDay').disabled = !sent;
-  $('tDayList').innerHTML = list.length ? list.map(r => cardHTML(r, true)).join('') : '<div class="card muted">Ngày này chưa có điểm danh.</div>';
-}
-async function confirmDay() {
-  const ids = Object.values(recs).filter(r => r.state === 'sent').map(r => r.id);
-  if (!ids.length || !confirm(`Xác nhận ${ids.length} buổi? Sau đó trợ giảng không sửa được nữa.`)) return;
-  await flush();
-  try { const d = await api('/api/teacher/confirm', { method: 'POST', body: { ids } }); toast(`Đã xác nhận ${d.count} buổi.`); loadDay($('tDate').value, 'teacher'); }
-  catch (e) { toast(e.message); }
-}
-
-let month = { records: [], evals: {} };
-async function loadMonth() {
-  const m = $('tMonthSel').value; if (!m) return;
-  setSync('Đang tải tháng…');
-  try {
-    const d = await api('/api/teacher/month?month=' + m);
-    month = { records: d.records, evals: Object.fromEntries(d.evals.map(e => [norm(e.student), e.text])) };
-    setSync('✅ Đã đồng bộ');
-  } catch (e) { setSync('⚠️ ' + e.message); }
-  renderMonth();
-}
-function groupMonth() {
-  const cls = $('tCls').value, by = {};
-  month.records.filter(r => r.state !== 'draft').forEach(r => {
-    if (cls !== 'ALL' && r.grade !== cls) return;
-    const k = norm(r.student); (by[k] = by[k] || { k, name: r.student, grade: r.grade, rows: [] }).rows.push(r);
-  });
-  const avgOf = (rows, f) => { const v = rows.filter(r => !isAbsent(r) && r[f] != null); return v.length ? v.reduce((s, r) => s + r[f], 0) / v.length : null; };
-  return Object.values(by).map(g => {
-    g.rows.sort((a, b) => a.date.localeCompare(b.date));
-    const half = Math.ceil(g.rows.length / 2), a1 = avgOf(g.rows.slice(0, half), 'hw'), a2 = avgOf(g.rows.slice(half), 'hw');
-    return Object.assign(g, {
-      present: g.rows.filter(r => !isAbsent(r)).length,
-      late: g.rows.filter(r => r.status === 'late').length,
-      absent: g.rows.filter(isAbsent).length,
-      attN: avgOf(g.rows, 'att'), hwN: avgOf(g.rows, 'hw'),
-      trend: g.rows.length >= 4 && a1 != null && a2 != null ? a2 - a1 : 0,
-      waiting: g.rows.filter(r => r.state === 'sent').length
-    }, { att: fmt1(avgOf(g.rows, 'att')), hw: fmt1(avgOf(g.rows, 'hw')) });
-  }).sort((a, b) => gradeNum(a.grade) - gradeNum(b.grade) || a.name.localeCompare(b.name, 'vi'));
-}
-const fmt1 = n => n == null ? '–' : n.toFixed(1);
-const uniq = arr => { const s = new Set(); return arr.map(x => String(x || '').trim()).filter(x => x && !s.has(norm(x)) && s.add(norm(x))); };
-const word = n => n == null ? '' : n >= 9 ? 'rất tốt' : n >= 8 ? 'tốt' : n >= 6.5 ? 'khá' : n >= 5 ? 'trung bình' : 'cần cố gắng nhiều hơn';
-const monthLabel = () => { const m = $('tMonthSel').value; return m.slice(5) + '/' + m.slice(0, 4); };
-
-// Gợi ý nhận xét tổng hợp từ điểm và nhận xét các buổi – giáo viên sửa lại trước khi gửi
-function autoComment(g) {
-  const parts = [];
-  let s = `Trong tháng ${monthLabel()}, con đi học ${g.present}/${g.rows.length} buổi`;
-  if (g.late) s += `, đi trễ ${g.late} buổi`;
-  if (g.absent) s += `, vắng ${g.absent} buổi`;
-  parts.push(s + '.');
-  if (g.attN != null) parts.push(`Thái độ và sự tập trung trong giờ học ${word(g.attN)} (${sc(g.attN)}/10).`);
-  if (g.hwN != null) parts.push(`Bài tập và từ vựng ${word(g.hwN)} (${sc(g.hwN)}/10)` + (g.trend >= 0.8 ? ', có tiến bộ rõ so với đầu tháng.' : g.trend <= -0.8 ? ', cuối tháng có phần giảm sút, con cần cố gắng hơn.' : '.'));
-  const lessons = uniq(g.rows.map(r => r.lesson));
-  if (lessons.length) parts.push('Nội dung đã học: ' + lessons.join(', ') + '.');
-  const notes = uniq(g.rows.filter(r => !isAbsent(r)).map(r => r.note)).slice(-3);
-  if (notes.length) parts.push('Nhận xét trên lớp: ' + notes.map(n => n.replace(/[.\s]+$/, '')).join('; ') + '.');
-  const todos = uniq(g.rows.map(r => r.todo)).slice(-3);
-  if (todos.length) parts.push('Con cần ôn thêm: ' + todos.map(n => n.replace(/[.\s]+$/, '')).join('; ') + '.');
-  const avg = [g.attN, g.hwN].filter(x => x != null);
-  const m = avg.length ? avg.reduce((a, b) => a + b, 0) / avg.length : null;
-  parts.push(m == null ? 'Mong phụ huynh nhắc con đi học đều hơn.' : m >= 8 ? 'Con đang học rất tốt, mong phụ huynh tiếp tục động viên con.' : m >= 6.5 ? 'Mong phụ huynh nhắc con ôn bài ở nhà để tiến bộ hơn.' : 'Mong phụ huynh phối hợp kèm con ôn bài ở nhà thường xuyên hơn.');
-  return parts.join(' ');
-}
-
-function renderMonth() {
-  const gs = groupMonth(), f = $('tFilter').value;
-  const done = gs.filter(g => (month.evals[g.k] || '').trim()).length;
-  $('progBar').style.width = gs.length ? (done / gs.length * 100) + '%' : '0';
-  $('progTxt').textContent = gs.length ? `Đã có nhận xét tổng hợp: ${done}/${gs.length} học sinh · tháng ${monthLabel()}` : '';
-  const list = gs.filter(g => f === 'all' || (f === 'done') === !!(month.evals[g.k] || '').trim());
-  $('sumList').innerHTML = list.length ? list.map(sumCard).join('')
-    : `<div class="card muted">${gs.length ? 'Không có học sinh nào trong bộ lọc này.' : 'Tháng này chưa có buổi nào trợ giảng đã gửi.'}</div>`;
-}
-function sumCard(g) {
-  const ev = month.evals[g.k] || '';
-  return `<div class="sum ${ev.trim() ? 'done' : ''}" data-k="${esc(g.k)}">
-    <div class="sum-head"><div><span class="stu-name">${esc(g.name)}</span> <span class="muted">${esc(g.grade)}</span></div>
-      <span class="badge ${ev.trim() ? 'b-final' : 'b-draft'}" data-evbadge>${ev.trim() ? '✅ Đã có nhận xét' : '✏️ Chưa có nhận xét'}</span></div>
-    <div class="stats">
-      <span class="stat">📅 <b>${g.present}/${g.rows.length}</b> buổi</span>
-      ${g.late ? `<span class="stat">⏰ trễ <b>${g.late}</b></span>` : ''}${g.absent ? `<span class="stat">❌ vắng <b>${g.absent}</b></span>` : ''}
-      <span class="stat">🙂 Thái độ <b>${g.att}</b></span><span class="stat">📚 Bài tập <b>${g.hw}</b></span>
-      ${g.trend >= 0.8 ? '<span class="stat" style="background:#dcfce7">📈 tiến bộ</span>' : g.trend <= -0.8 ? '<span class="stat" style="background:#ffe4e6">📉 giảm</span>' : ''}
-      ${g.waiting ? `<span class="stat" style="background:#e0f2fe">${g.waiting} buổi chờ xác nhận</span>` : ''}
-    </div>
-    <details class="tl"><summary>Xem nhận xét từng buổi (${g.rows.length})</summary>
-      ${g.rows.map(r => `<div class="tl-row"><b>${vnDate(r.date)}</b> · ${STATUS[r.status]}${!isAbsent(r) && r.att != null ? ' · Thái độ ' + r.att : ''}${!isAbsent(r) && r.hw != null ? ' · Bài tập ' + r.hw : ''}${r.lesson ? ' · <i>' + esc(r.lesson) + '</i>' : ''}
-        ${r.note ? '<div>💬 ' + esc(r.note) + '</div>' : ''}${r.todo ? '<div>📌 ' + esc(r.todo) + '</div>' : ''}${r.teacher_note ? '<div>👩‍🏫 ' + esc(r.teacher_note) + '</div>' : ''}</div>`).join('')}
-    </details>
-    <label>Nhận xét tổng hợp gửi phụ huynh <span class="saved" data-saved></span> <button class="mic" data-act="mic2">🎤 Nói</button></label>
-    <textarea rows="6" data-ev placeholder="Bấm ✨ để tạo bản nháp từ các buổi học, rồi sửa lại cho phù hợp…">${esc(ev)}</textarea>
-    <div class="tools">
-      <button class="btn-pri" data-sact="auto">✨ Tạo nhận xét tự động</button>
-      <button class="btn-sky" data-sact="zalo">📋 Copy gửi Zalo</button>
-      <button data-sact="print">🖨 In báo cáo em này</button>
-    </div>
-  </div>`;
-}
-
-const evTimers = {};
-function saveEval(k, text, el) {
-  month.evals[k] = text;
-  const card = el && el.closest('.sum');
-  if (card) {
-    card.classList.toggle('done', !!text.trim());
-    const b = card.querySelector('[data-evbadge]'); b.className = 'badge ' + (text.trim() ? 'b-final' : 'b-draft'); b.textContent = text.trim() ? '✅ Đã có nhận xét' : '✏️ Chưa có nhận xét';
-    card.querySelector('[data-saved]').textContent = 'đang lưu…';
-  }
-  clearTimeout(evTimers[k]);
-  evTimers[k] = setTimeout(async () => {
-    const g = groupMonth().find(x => x.k === k), sv = card && card.querySelector('[data-saved]');
-    try { await api('/api/teacher/eval', { method: 'POST', body: { month: $('tMonthSel').value, student: g ? g.name : k, text } }); if (sv) sv.textContent = '✓ đã lưu'; }
-    catch (e) { if (sv) { sv.textContent = '⚠️ chưa lưu'; sv.style.color = 'var(--bad)'; } toast('Chưa lưu được nhận xét: ' + e.message); }
-    const gs = groupMonth(), done = gs.filter(x => (month.evals[x.k] || '').trim()).length;
-    $('progBar').style.width = gs.length ? (done / gs.length * 100) + '%' : '0';
-    $('progTxt').textContent = `Đã có nhận xét tổng hợp: ${done}/${gs.length} học sinh · tháng ${monthLabel()}`;
-  }, 700);
-}
-$('sumList').addEventListener('input', ev => { if (ev.target.matches('textarea[data-ev]')) saveEval(ev.target.closest('.sum').dataset.k, ev.target.value, ev.target); });
-$('sumList').addEventListener('click', ev => {
-  const btn = ev.target.closest('button'); if (!btn) return;
-  const card = btn.closest('.sum'), k = card.dataset.k, g = groupMonth().find(x => x.k === k), ta = card.querySelector('textarea[data-ev]');
-  if (btn.dataset.act === 'mic2') return toggleMic(btn, ta);
-  if (btn.dataset.sact === 'auto') {
-    if (ta.value.trim() && !confirm('Thay nhận xét hiện tại bằng bản tạo tự động?')) return;
-    ta.value = autoComment(g); saveEval(k, ta.value, ta); ta.focus();
-  } else if (btn.dataset.sact === 'zalo') {
-    navigator.clipboard.writeText(zaloText(g)).then(() => toast('Đã copy – dán vào Zalo gửi phụ huynh ' + g.name), () => toast('Không copy được, thử lại nhé.'));
-  } else if (btn.dataset.sact === 'print') printReports([g]);
-});
-
-async function draftAll() {
-  const gs = groupMonth().filter(g => !(month.evals[g.k] || '').trim());
-  if (!gs.length) return toast('Em nào cũng đã có nhận xét rồi.');
-  if (!confirm(`Tạo nhận xét tự động cho ${gs.length} học sinh chưa có? (Em đã có nhận xét sẽ giữ nguyên.)`)) return;
-  const items = gs.map(g => ({ student: g.name, text: autoComment(g) }));
-  try {
-    await api('/api/teacher/evals', { method: 'POST', body: { month: $('tMonthSel').value, items } });
-    gs.forEach((g, i) => month.evals[g.k] = items[i].text);
-    renderMonth(); toast(`Đã tạo nhận xét cho ${gs.length} học sinh – hãy đọc lại và sửa nếu cần.`);
-  } catch (e) { toast('Chưa tạo được: ' + e.message); }
-}
-
-function zaloText(g) {
-  const ev = (month.evals[g.k] || '').trim(), tn = LS.get('dd_tname', '');
-  const ln = [];
-  ln.push(`📋 BÁO CÁO HỌC TẬP THÁNG ${monthLabel()}`);
-  ln.push(`Học sinh: ${g.name} – ${g.grade}`, '');
-  ln.push('📊 KẾT QUẢ THÁNG NÀY');
-  ln.push(`• Đi học: ${g.present}/${g.rows.length} buổi` + (g.late ? `, đi trễ ${g.late} buổi` : '') + (g.absent ? `, vắng ${g.absent} buổi` : ''));
-  if (g.attN != null) ln.push(`• Thái độ học tập: ${sc(g.attN)}/10 – ${word(g.attN)}`);
-  if (g.hwN != null) ln.push(`• Bài tập & từ vựng: ${sc(g.hwN)}/10 – ${word(g.hwN)}` + (g.trend >= 0.8 ? ' (có tiến bộ)' : ''));
-  if (ev) ln.push('', '⭐ NHẬN XÉT CỦA GIÁO VIÊN', ev);
-  ln.push('', '🗓 CHI TIẾT TỪNG BUỔI');
-  g.rows.forEach(r => {
-    let s = `▫️ ${shortDate(r.date)}: ${STATUS[r.status]}`;
-    if (!isAbsent(r)) s += (r.att != null ? ` · Thái độ ${r.att}/10` : '') + (r.hw != null ? ` · Bài tập ${r.hw}/10` : '');
-    ln.push(s);
-    if (r.lesson) ln.push(`   Bài học: ${cap(r.lesson)}`);
-    if (r.note) ln.push(`   Nhận xét: ${dot(r.note)}`);
-  });
-  const todos = uniq(g.rows.map(r => r.todo)).slice(-3);
-  if (todos.length) ln.push('', '📌 CON CẦN ÔN Ở NHÀ', ...todos.map(x => '• ' + dot(x)));
-  ln.push('', 'Cảm ơn phụ huynh đã đồng hành cùng con! 🌷' + (tn ? `\n${tn}` : ''));
-  return ln.join('\n');
-}
-function copyAll() {
-  const gs = groupMonth(); if (!gs.length) return toast('Chưa có dữ liệu.');
-  const missing = gs.filter(g => !(month.evals[g.k] || '').trim()).length;
-  if (missing && !confirm(`${missing} em chưa có nhận xét tổng hợp. Vẫn copy?`)) return;
-  navigator.clipboard.writeText(gs.map(zaloText).join('\n\n━━━━━━━━━━━━━━━━\n\n')).then(() => toast(`Đã copy báo cáo ${gs.length} học sinh.`));
-}
-// ----- phiếu báo cáo cho phụ huynh: chữ to, lời rõ ràng, không viết tắt -----
-const sc = n => n == null ? '–' : (Math.round(n * 10) / 10).toLocaleString('vi-VN');
-const cap = s => { s = String(s || '').trim(); return s ? s[0].toUpperCase() + s.slice(1) : ''; };
-const dot = s => { s = cap(s); return s && !/[.!?…]$/.test(s) ? s + '.' : s; };
-const wordCap = n => cap(word(n)) || 'Chưa chấm';
-const shortDate = s => { const [y, m, d] = String(s).split('-'); const wd = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(+y, m - 1, +d).getDay()]; return `${wd}, ${d}/${m}`; };
-const STATUS_ICON = { present: '✅ Có mặt', late: '⏰ Đi trễ', excused: '📩 Vắng có phép', absent: '❌ Vắng' };
-function reportHTML(g) {
-  const ev = (month.evals[g.k] || '').trim(), todos = uniq(g.rows.map(r => r.todo)).slice(-5), tn = LS.get('dd_tname', '');
-  const tile = (label, big, small) => `<div class="rp-tile"><div class="rp-tl">${label}</div><div class="rp-big">${big}</div><div class="rp-sm">${small}</div></div>`;
-  return `<div class="rp">
-    <div class="rp-top"><div class="rp-school">MS. NGHI ENGLISH</div>
-      <h2>PHIẾU BÁO CÁO HỌC TẬP</h2><div class="rp-month">Tháng ${monthLabel()}</div></div>
-    <div class="rp-info"><div>Học sinh: <b>${esc(g.name)}</b></div><div>Lớp: <b>${esc(g.grade)}</b></div>${tn ? `<div>Giáo viên: <b>${esc(tn)}</b></div>` : ''}</div>
-    <h3>1. Kết quả tháng này</h3>
-    <div class="rp-tiles">
-      ${tile('Đi học', `${g.present}/${g.rows.length} buổi`, [g.late ? `Đi trễ ${g.late} buổi` : '', g.absent ? `Vắng ${g.absent} buổi` : ''].filter(Boolean).join(' · ') || 'Đi học đầy đủ')}
-      ${tile('Thái độ học tập', g.attN == null ? '–' : sc(g.attN) + '/10', wordCap(g.attN))}
-      ${tile('Bài tập & từ vựng', g.hwN == null ? '–' : sc(g.hwN) + '/10', wordCap(g.hwN) + (g.trend >= 0.8 ? ' · có tiến bộ' : ''))}
-    </div>
-    <h3>2. Nhận xét của giáo viên</h3>
-    ${ev ? `<div class="rp-box">${esc(ev)}</div>` : '<div class="rp-lines"><div></div><div></div><div></div></div>'}
-    <h3>3. Chi tiết từng buổi học</h3>
-    <table class="rp-tb"><thead><tr><th>Ngày</th><th>Đi học</th><th>Thái độ</th><th>Bài tập</th><th>Bài học và nhận xét</th></tr></thead><tbody>
-    ${g.rows.map(r => `<tr><td class="nw">${shortDate(r.date)}</td><td class="nw">${STATUS_ICON[r.status]}</td>
-      <td class="c">${isAbsent(r) || r.att == null ? '–' : r.att + '/10'}</td><td class="c">${isAbsent(r) || r.hw == null ? '–' : r.hw + '/10'}</td>
-      <td>${r.lesson ? `<b>${esc(cap(r.lesson))}</b><br>` : ''}${esc(dot(r.note)) || (isAbsent(r) ? 'Con nghỉ buổi này.' : '')}</td></tr>`).join('')}
-    </tbody></table>
-    ${todos.length ? `<h3>4. Con cần ôn ở nhà</h3><ul class="rp-ul">${todos.map(x => `<li>${esc(dot(x))}</li>`).join('')}</ul>` : ''}
-    <div class="rp-sign"><div>Phụ huynh<br><small>(ký, ghi rõ họ tên)</small></div><div>Giáo viên<br><small>${esc(tn)}</small></div></div>
-  </div>`;
-}
-function printReports(list) {
-  list = list || groupMonth(); if (!list.length) return toast('Chưa có dữ liệu để in.');
-  $('printArea').innerHTML = list.map(reportHTML).join('');
-  setTimeout(() => window.print(), 50);
-}
-addEventListener('afterprint', () => { $('printArea').innerHTML = ''; });
-function exportCSV() {
-  const rows = month.records.filter(r => r.state !== 'draft');
-  if (!rows.length) return toast('Tháng này chưa có dữ liệu.');
-  const head = ['Ngày', 'Học sinh', 'Lớp', 'Giờ', 'Điểm danh', 'Thái độ', 'Bài tập', 'Bài học', 'Nhận xét', 'Dặn dò', 'Ghi chú GV', 'Trợ giảng', 'Trạng thái', 'Nhận xét tháng'];
-  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const lines = rows.map(r => [vnDate(r.date), r.student, r.grade, r.slot, STATUS[r.status], r.att, r.hw, r.lesson, r.note, r.todo, r.teacher_note, r.ta, r.state === 'final' ? 'Đã xác nhận' : 'Chờ xác nhận', month.evals[norm(r.student)] || ''].map(q).join(','));
-  const blob = new Blob(['﻿' + [head.map(q).join(',')].concat(lines).join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'DiemDanh_' + $('tMonthSel').value + '.csv'; a.click();
-}
-
-// ---------------- khởi động ----------------
-(function init() {
-  $('taDate').value = todayISO(); $('tDate').value = todayISO(); $('tMonthSel').value = todayISO().slice(0, 7);
-  $('taName').value = LS.get('dd_ta', ''); $('taSlot').value = LS.get('dd_slot', '');
-  $('taName').addEventListener('change', e => LS.set('dd_ta', e.target.value.trim()));
-  $('taSlot').addEventListener('change', e => LS.set('dd_slot', e.target.value.trim()));
-  $('taDate').addEventListener('change', () => loadDay($('taDate').value));
-  $('tDate').addEventListener('change', () => loadDay($('tDate').value, 'teacher'));
-  $('tMonthSel').addEventListener('change', loadMonth);
-  $('tFilter').addEventListener('change', renderMonth);
-  $('tName').value = LS.get('dd_tname', ''); $('tName').addEventListener('change', e => LS.set('dd_tname', e.target.value.trim()));
-  $('tCls').addEventListener('change', renderMonth);
-  $('clsSel').addEventListener('change', () => { LS.set('dd_cls', $('clsSel').value); renderChips(); });
-  let st; $('stuSearch').addEventListener('input', () => { clearTimeout(st); st = setTimeout(renderChips, 120); });
-  voiceLabel();
-  if (teacherPass) $('tabT').textContent = '🔓 Giáo viên';
-  buildClassSelects(); renderChips();
-  loadStudents(false); loadDay($('taDate').value); flush();
-})();
-</script>
+<dialog id="dlg"><div class="dlg"><h3 id="dlgT"></h3><p id="dlgM"></p><div class="acts"><button id="dlgNo">Hủy</button><button class="btn-pri" id="dlgYes">Đồng ý</button></div></div></dialog>
+<script src="/app.js?v=3"></script>
 </body>
 </html>

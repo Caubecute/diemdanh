@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+// Khóa ký app: nếu GitHub có mật khẩu ANDROID_KEYSTORE_PASS thì dùng keys/release.jks (khóa chính thức),
+// chưa có thì dùng keys/fallback.jks (khóa tạm) để vẫn build được APK.
+def relPass = System.getenv('ANDROID_KEYSTORE_PASS')
+def useRelease = relPass != null && !relPass.trim().isEmpty()
+
+android {
+    namespace 'vn.msnghi.diemdanh'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'vn.msnghi.diemdanh'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
+        versionName '1.' + (System.getenv('VERSION_CODE') ?: '0')
+    }
+
+    signingConfigs {
+        app {
+            storeFile file(useRelease ? '../keys/release.jks' : '../keys/fallback.jks')
+            storePassword useRelease ? relPass.trim() : 'diemdanh-tam'
+            keyAlias 'diemdanh'
+            keyPassword useRelease ? relPass.trim() : 'diemdanh-tam'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.app
+        }
+        debug { signingConfig signingConfigs.app }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}
