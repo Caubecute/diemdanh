@@ -1,7 +1,7 @@
 plugins { id 'com.android.application' }
 
 // Khóa ký app: nếu GitHub có mật khẩu ANDROID_KEYSTORE_PASS thì dùng keys/release.jks (khóa chính thức),
-// chưa có thì dùng keys/fallback.jks (khóa tạm) để vẫn build được APK.
+// chưa có thì dùng keys/fallback.jks (khóa tạm) để vẫn build được APK. (Từ 05/12/2026 đã dùng khóa chính thức.)
 def relPass = System.getenv('ANDROID_KEYSTORE_PASS')
 def useRelease = relPass != null && !relPass.trim().isEmpty()
 

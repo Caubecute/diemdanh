@@ -60,6 +60,6 @@ Mã trợ giảng (tuỳ chọn): secret `TA_PIN`.
 - Trong app: 🎤 dùng nhận giọng nói của Android, 📤 gửi Zalo qua bảng chia sẻ, 🖨 in / lưu PDF, Excel lưu vào thư mục Tải xuống.
 
 ### Khóa ký app
-Hiện app được ký bằng **khóa tạm** (`android/keys/fallback.jks`). Muốn dùng khóa chính thức (`android/keys/release.jks`):
+App được ký bằng **khóa chính thức** (`android/keys/release.jks`, mật khẩu lưu ở secret `ANDROID_KEYSTORE_PASS`). Nếu xoá secret đó, app sẽ quay về khóa tạm (`android/keys/fallback.jks`). Cách đặt lại secret:
 vào **Settings → Secrets and variables → Actions → New repository secret**, tên `ANDROID_KEYSTORE_PASS`, giá trị là mật khẩu khóa.
 Sau khi đổi khóa, trên điện thoại cần **gỡ app cũ một lần** rồi cài bản mới.
